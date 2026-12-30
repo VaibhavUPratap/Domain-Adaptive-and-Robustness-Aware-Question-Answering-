@@ -1,94 +1,59 @@
-# Project Completion Status & Roadmap Report
+# Project Completion Status & Roadmap
 
-**Project Title:** Domain-Adaptive and Robustness-Aware Question Answering: A Comparative Study of Fine-Tuned BERT Variants Under Data-Scarce and Adversarial Conditions  
-**Evaluation Date:** November 18, 2026 (dataset status updated November 26, 2026)  
-**Repository State:** `main` branch (Latest commit at evaluation: `76845e8 - data exploration done`; at update: `58ac1ca - little changes`)  
+**Last repository audit:** 31 December 2026  
+**Branch:** `main`  
+**Scope:** Status inferred from committed repository artifacts. Files that exist only on a teammate's laptop are not counted as reproducible repository evidence.
 
-> **Update, November 26, 2026:** TechQA is no longer a blocker. The full release (train/dev, validation sample, and 801,998-document Technote corpus) is stored locally under `data/raw/TechQA/` and has been audited (see `docs/dataset_audit.md`). Percentages below were not re-estimated, except Phase 3 / WP2.
+## Executive status
 
----
+The project has completed its research framing and substantial dataset preparation. It is **not yet at a reproducible full-results stage**. The current repository contains tokenized TechQA datasets, a SQuAD 2.0 BERT training script, and a sample evaluation audit. It does not contain committed DAPT implementation/results, a complete TechQA QA runner, or an end-to-end technical robustness pipeline.
 
-## 1. Executive Summary
+| Work package | Current evidence | Status |
+|---|---|---|
+| Research design and literature | Research direction, questions, objectives, gap, and methodology documents | Documented |
+| Dataset acquisition and audit | Dataset audit/analysis documents and validation scripts | Largely complete; known TechQA caveats remain |
+| Preprocessing/tokenization | Processed TechQA tables and model-specific tokenized parquet files; SQuAD/AdversarialQA processed exports | Implemented artifacts present; rerun/reproducibility checks still needed |
+| SQuAD BERT baseline | Training script and 40-question sample audit | Partial; full validation predictions and trustworthy full EM/F1 not present |
+| RoBERTa/DeBERTa baselines | Model names in config; no verified full-run artifacts found in this repository snapshot | Pending |
+| DAPT | DAPT directories are placeholders; no official run artifacts found in GitHub tree | Not verifiable / not committed |
+| TAPT | No verified TAPT run artifacts found in this repository snapshot | Pending / owned by Person 1 |
+| TechQA data scarcity QA runs | Sampling artifacts exist for AdversarialQA, but no shared official TechQA split inventory or QA-run matrix found | Pending |
+| Technical robustness | AdversarialQA inspection scripts exist; no committed TechQA perturbation/scoring pipeline found | Pending |
+| Comparative synthesis and paper | Research documents exist; no complete result tables or analysis | Pending |
 
-| Metric | Status |
-| :--- | :--- |
-| **Overall Estimated Completion** | **~32%** |
-| **Phase 1: Research Design & Documentation** | **100% Completed** |
-| **Phase 2: Repository Architecture & Environment** | **100% Completed** |
-| **Phase 3: Dataset Ingestion, Audit & EDA** | **~90% Completed** (All three datasets acquired and audited; TechQA and AdversarialQA exploration notebooks still empty) |
-| **Phase 4: Preprocessing & Tokenization Pipeline** | **0% Not Started** (Placeholders present) |
-| **Phase 5: Baseline QA Modeling & Benchmarking** | **0% Not Started** (Placeholders present) |
-| **Phase 6: Domain Adaptation Experiments** | **0% Not Started** (TechQA Technote corpus available for DAPT) |
-| **Phase 7: Data Scarcity Experiments** | **0% Not Started** (Placeholders present) |
-| **Phase 8: Adversarial Robustness Evaluation** | **0% Not Started** (Placeholders present) |
-| **Phase 9: Results Synthesis & Manuscript** | **20% Drafted** (Literature review & methodology ready) |
+## SQuAD baseline audit warning
 
----
+The tracked BERT evaluation audit covers 40 stratified questions out of 11,873 validation questions. It reports:
+- 40/11,873 prediction coverage;
+- recomputed threshold-zero EM/F1 of 50.0/50.0 on that 40-question sample;
+- the stored tuned-threshold aggregate does not reproduce from the exported raw predictions;
+- full-validation predictions and a full-data checkpoint are absent from that audit.
 
-## 2. Component-by-Component Audit
+These are diagnostic sample statistics only. They must not be presented as the full SQuAD baseline or as final research findings.
 
-### 2.1 Research Foundation & Documentation (100% Complete)
-- [x] **Literature Review**: [`docs/literature_review.md`](literature_review.md) & [`docs/QA_Literature_Review_Verified_with_Research_Gap.pdf`](QA_Literature_Review_Verified_with_Research_Gap.pdf) covering extractive QA, domain transfer, data scarcity, and adversarial perturbations.
-- [x] **Research Objectives & Questions**: Defined in [`docs/research_objectives.md`](research_objectives.md) and [`docs/research_questions.md`](research_questions.md).
-- [x] **Research Gap & Methodology**: Articulated in [`docs/research_gap.md`](research_gap.md) and [`docs/methodology.md`](methodology.md).
+## TechQA data caveats
 
-### 2.2 Environment & Project Structure (100% Complete)
-- [x] **Standard Directory Layout**: `configs/`, `data/`, `docs/`, `experiments/`, `notebooks/`, `results/`, `src/`, `tests/`.
-- [x] **Configuration Files**: YAML configurations in `configs/` (`dataset_config.yaml`, `experiment_config.yaml`, `model_config.yaml`).
-- [x] **Dependencies & Licensing**: Defined in `requirements.txt` and `LICENSE` (MIT).
+The repository contains original and processed TechQA data, tokenized features for BERT/RoBERTa/DeBERTa, span reports, and metadata. Earlier audit material records unresolved development-set answer-span mismatches and train/dev question-document overlap. Before using TechQA for final reporting, document:
+1. which exact context text and offsets define each gold span;
+2. how unmatched dev answers are treated;
+3. how train/dev overlapping question-document pairs are handled;
+4. which candidate documents are available at inference for both answerable and unanswerable questions;
+5. how tuning and final reporting questions are separated.
 
-### 2.3 Dataset Acquisition & Exploratory Data Analysis (EDA) (~90% Complete)
-- [x] **Download Automation**: `data/download_datasets.py` implemented for automated HF Parquet ingestion.
-- [x] **Dataset Audit**: In-depth audit in [`docs/dataset_audit.md`](dataset_audit.md) verifying 14 Parquet files (214,192 rows, 29.80 MiB), plus TechQA dev-answer alignment and Technote corpus checks.
-- [x] **SQuAD 2.0 Exploration Notebook**: [`notebooks/01_exploration/squad_exploration.ipynb`](../notebooks/01_exploration/squad_exploration.ipynb) executed with visualizations and statistics.
-- [ ] **TechQA and AdversarialQA Exploration Notebooks**: `notebooks/01_exploration/techqa_exploration.ipynb` and `adversarialqa_exploration.ipynb` are empty files; the analysis currently lives in `scripts/techqa/` and `scripts/adversarial/`.
-- [x] **Dataset Analysis Summary**: [`docs/dataset_analysis.md`](dataset_analysis.md).
-- [x] **Technical Domain Corpus (resolved)**: The IBM GitHub route returned HTTP 404, but the full TechQA release was obtained from the PrimeQA/TechQA archive on Hugging Face and is stored at `data/raw/TechQA/` (CDLA-Permissive-1.0). It provides 600 training and 310 dev questions, 28,482 train/dev Technotes, and a 801,998-document corpus for DAPT. The official test set is blind and not included.
-- [ ] **TechQA span mismatches**: 11 of 160 answerable dev answers do not exactly match their stored text (2 whitespace, 9 content); resolve during preprocessing.
+The reporting set must not be used for checkpoint selection or no-answer threshold tuning.
 
-### 2.4 Modeling & Experimental Pipelines (0% Complete)
-- [ ] **Data Preprocessing & Tokenization**: `src/preprocessing/` and the per-dataset notebooks in `notebooks/02_data_preprocessing/` are empty. Needs sliding window tokenization (`stride`), offset mapping for char-to-token span alignment, and handling unanswerable QA pairs.
-- [ ] **Baseline Models**: `src/training/`, `src/evaluation/`, `experiments/baseline/`, and `notebooks/03_baseline_experiments.ipynb` are stubs. Models to implement: BERT, RoBERTa, DeBERTa (and optional DistilBERT/ALBERT) on SQuAD 2.0 (EM / F1 metrics).
-- [ ] **Domain Adaptation**: `src/domain_adaptation/`, `experiments/domain_adaptation/`, and `notebooks/04_domain_adaptation.ipynb` are stubs. Requires DAPT (Masked Language Modeling on target domain corpus) followed by task fine-tuning.
-- [ ] **Data Scarcity Studies**: `src/data_scarcity/`, `experiments/data_scarcity/`, and `notebooks/05_data_scarcity.ipynb` are stubs. Evaluates 100%, 10%, and 1% training splits under controlled random seeds.
-- [ ] **Adversarial Robustness Evaluation**: `src/adversarial/`, `experiments/adversarial/`, and `notebooks/06_adversarial_robustness.ipynb` are stubs. Evaluates against AdversarialQA (dbert, dbidaf, droberta splits) and perturbed contexts (distractors, typos, paraphrasing).
-- [ ] **Comparative Analysis & Syntheses**: `notebooks/07_comparative_analysis.ipynb` and `results/` are stubs.
+## Person ownership
 
----
+See [Person 2 work status and handoff](PERSON2_WORK_STATUS.md) for the detailed DAPT, few-shot, QA, and robustness checklist. Person 2 owns DAPT, assigned DAPT-based TechQA fine-tuning, few-shot sampling, robustness generation/scoring, and handoff. Person 1 owns baseline and TAPT experiments. Both must use the same frozen TechQA protocol for comparisons.
 
-## 3. Work Breakdown Structure (WBS) & Progress Tracker
+## Critical path
 
-```mermaid
-pie title Project Stage Completion Ratio
-    "Completed (Theory, Structure, Datasets, EDA)" : 32
-    "Data Preprocessing Pipeline" : 10
-    "Baseline QA Training & Eval" : 15
-    "Domain Adaptation Pipeline" : 12
-    "Data Scarcity & Robustness" : 16
-    "Final Paper & Results Synthesis" : 15
-```
+1. Recover/register any DAPT checkpoints and logs already trained but absent from this GitHub snapshot.
+2. Fix and freeze the TechQA inference context policy and overlap/offset handling.
+3. Freeze exact training/tuning/reporting IDs, budgets, seeds, and common QA settings.
+4. Complete one reliable full SQuAD baseline and the three-model baselines under the agreed evaluator.
+5. Run direct, TAPT, and DAPT QA conditions using the same split manifests and scoring policy.
+6. Run paired clean/perturbed evaluation and uncertainty analysis.
+7. Produce comparative tables, figures, and paper-ready methods/results.
 
-| Work Package (WP) | Deliverables | Current Status | % Done |
-| :--- | :--- | :--- | :---: |
-| **WP1: Research Design** | Literature review, gap analysis, hypotheses, objectives | Completed | 100% |
-| **WP2: Data Foundation** | Ingestion script, audit, EDA notebook, visualizations | SQuAD 2.0, AdversarialQA & TechQA acquired and audited; TechQA/AdversarialQA EDA notebooks empty | ~90% |
-| **WP3: Tokenizer & Pipeline** | FastTokenizer alignment, sliding window, negative samples | Notebook 02 & `src/preprocessing/` skeleton | 0% |
-| **WP4: Baseline QA** | BERT/RoBERTa/DeBERTa fine-tuning on SQuAD 2.0, EM/F1 eval | Skeletons in `src/training`, `experiments/baseline` | 0% |
-| **WP5: Domain Adaptation** | MLM pretraining on technical domain + downstream QA | TechQA Technote corpus available; not started | 0% |
-| **WP6: Scarcity & Robustness**| 100%/10%/1% training subsets, AdversarialQA evaluations | Skeletons in `src/data_scarcity`, `src/adversarial` | 0% |
-| **WP7: Synthesis & Writing** | Comparative metrics tables, radar/line plots, final paper | Docs drafted; experimental writeup pending | 20% |
-
----
-
-## 4. Immediate Critical Path & Next Steps
-
-1. **Technical Domain Dataset Blocker — resolved (November 26, 2026)**: TechQA obtained from the PrimeQA/TechQA archive on Hugging Face; no substitute dataset is needed.
-2. **Implement Preprocessing Pipeline (`src/preprocessing/` & `notebooks/02_data_preprocessing/`)**:
-   - Write Hugging Face `AutoTokenizer` sliding window span extraction logic.
-   - Resolve the 11 TechQA dev answers whose offsets do not match their stored text.
-   - Cache preprocessed tensors into `data/processed/`.
-3. **Build Baseline Training & Evaluation Engine (`src/training/` & `src/evaluation/`)**:
-   - Setup Hugging Face `Trainer` or PyTorch training loops with mixed precision (`fp16`).
-   - Implement official SQuAD evaluation script for Exact Match (EM) and Macro F1 scores.
-4. **Execute Baseline Experiments (`03_baseline_experiments.ipynb`)**:
-   - Benchmark `bert-base-uncased`, `roberta-base`, and `microsoft/deberta-base`.
+**Do not use the former ~32% completion estimate as a current progress measure.** It was written before the current preprocessing artifacts and audits. Recalculate progress only after assigning explicit, evidence-backed weights to deliverables.
