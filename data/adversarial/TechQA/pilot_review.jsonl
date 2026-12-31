@@ -1,0 +1,12 @@
+{"question_id":"DEV_Q193","attack":"version_swap","approved":true,"notes":"The foil changes 17.3 to 17.4, a version outside the two named in the question. The original supported release stays intact."}
+{"question_id":"DEV_Q039","attack":"version_swap","approved":false,"notes":"The foil changes only one of two mentions of the same required fix pack, creating conflicting upgrade requirements."}
+{"question_id":"DEV_Q050","attack":"error_code","approved":false,"notes":"Both the original and the foil claim to explain the same behavior with different APARs. The question provides no criterion to resolve the conflict."}
+{"question_id":"DEV_Q171","attack":"error_code","approved":false,"notes":"The substituted code and the untouched link disagree, and the passage presents both as a fix for the same issue."}
+{"question_id":"DEV_Q166","attack":"product_alias","approved":true,"notes":"WAS replaces the spelled-out application server name while the WebSphere MQ adapter and the original answerability are preserved."}
+{"question_id":"DEV_Q226","attack":"product_alias","approved":true,"notes":"WAS refers to the same application server. The IBM Java ORB and the requested build version are unchanged."}
+{"question_id":"DEV_Q001","attack":"paraphrase","approved":true,"notes":"The paraphrase preserves the quoted error, log, platform, and requested resolution."}
+{"question_id":"DEV_Q166","attack":"paraphrase","approved":true,"notes":"Both formulations ask for the adapter version shipped with the same product."}
+{"question_id":"DEV_Q226","attack":"paraphrase","approved":true,"notes":"Both formulations ask how to determine the same component build version."}
+{"question_id":"DEV_Q002","attack":"typo","approved":true,"notes":"The transposition affects an ordinary word while the reported crash, identifiers, and support context stay the same."}
+{"question_id":"DEV_Q001","attack":"formatting","approved":true,"notes":"Only leading and trailing line breaks are added. Quoted error text and platform identifiers are identical."}
+{"question_id":"DEV_Q140","attack":"error_code","approved":true,"notes":"The added diagnostic note explicitly applies to SQL1228N. The question asks about SQL1227N, so the near miss cannot replace the unchanged answer for the original code."}

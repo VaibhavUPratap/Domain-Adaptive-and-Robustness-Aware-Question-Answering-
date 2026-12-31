@@ -1,0 +1,31 @@
+{
+  "scope": "Proposed split; counts only. No training or model selection.",
+  "counts": {
+    "eligible_train": {
+      "unique_candidates": 18025,
+      "unique_answer_documents": 314
+    },
+    "tuning": {
+      "unique_candidates": 2805,
+      "unique_answer_documents": 44
+    },
+    "public_dev": {
+      "unique_candidates": 12355,
+      "unique_answer_documents": 148
+    }
+  },
+  "overlaps": {
+    "eligible_train_and_tuning": {
+      "overlapping_candidate_ids": 1224,
+      "overlapping_gold_document_ids": 6
+    },
+    "eligible_train_and_public_dev": {
+      "overlapping_candidate_ids": 3758,
+      "overlapping_gold_document_ids": 26
+    },
+    "tuning_and_public_dev": {
+      "overlapping_candidate_ids": 793,
+      "overlapping_gold_document_ids": 2
+    }
+  }
+}

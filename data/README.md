@@ -1,9 +1,9 @@
 # Research datasets
 
-This directory contains local copies of the public datasets used by the
-project. Raw files are intentionally excluded from Git; see
-[`docs/dataset_analysis.md`](../docs/dataset_analysis.md) for the inspection
-report and limitations.
+This directory contains the datasets used by the project. The raw TechQA
+release and local pilot outputs are ignored by Git. This checkout tracks some
+SQuAD 2.0 and AdversarialQA Parquet files and derived exports. See the
+[dataset analysis](../docs/dataset_analysis.md) for the audit and limitations.
 
 ## Sources and layout
 
@@ -18,8 +18,21 @@ report and limitations.
   Technotes, about 11 GB). The `IBM/techqa` GitHub route returned HTTP 404;
   the release was obtained from the PrimeQA/TechQA archive on Hugging Face
   (`TechQA.tar.gz`). Nothing was fabricated or substituted.
-- `processed/` — reserved for derived data; no preprocessing was performed.
-- `adversarial/` — reserved for generated variants; none were generated.
+- `processed/squad2/` and `processed/adversarial_qa/` contain derived training subsets
+  and tokenized features for model-specific readers.
+- `processed/TechQA/` contains the labelled-table handoff. Step 15 of the
+  [TechQA preprocessing notebook](../notebooks/02_data_preprocessing/techqa_preprocessing.ipynb)
+  uses the release's original detagged Technotes and labels the resulting span
+  status. The refreshed `train_final.parquet`, `dev_final.parquet`, and
+  `step15_metadata.json` reflect that release-text handoff. Use `SPAN_STATUS`
+  when choosing supervised answer spans. The processed input tables remain
+  available for reproducing the handoff.
+- `processed/TechQA/dapt/pilots/` and `processed/TechQA/few_shot/pilots/` hold
+  local corpus samples and subset manifests. The manifests record seeds and
+  input hashes.
+- `adversarial/TechQA/` includes example paraphrases and sample reviews.
+  Generated patches and label-free reader inputs go under `pilots/`.
+  See the [experiment workflow](../docs/TECHQA_EXPERIMENT_WORKFLOW.md) for the commands.
 
 The downloaded Parquet files are Hugging Face's lossless dataset conversion,
 not transformed examples. They preserve the source columns and annotations.
@@ -52,5 +65,6 @@ Consult the upstream dataset cards and repositories before redistribution:
   CDLA-Permissive-1.0 (licence PDF included in `raw/TechQA/`). The blind test
   set is not publicly available and is not reconstructed here.
 
-Dataset terms may differ from the project license. Keep raw files local and
-do not upload them to GitHub.
+Dataset terms may differ from the project license. Keep new raw downloads,
+large generated files, and model weights local unless the team approves
+redistribution under the dataset terms.

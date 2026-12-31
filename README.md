@@ -22,7 +22,7 @@ How do different BERT-family models perform under domain adaptation, data scarci
 
 See [`docs/final_research_direction.md`](docs/final_research_direction.md) for the finalized research direction.
 
-> **Current status:** Research design and dataset auditing are underway. Model implementation, experiments, evaluation, and paper writing remain in progress. No experimental results are claimed at this stage.
+> **Current status:** Dataset audits and preprocessing are available, and the BERT training loop and TechQA experiment tools have passed local checks. The first full, scored QA baseline and the agreed comparative runs are pending. See the [project status](docs/PROJECT_COMPLETION_STATUS.md) and [TechQA workflow](docs/TECHQA_EXPERIMENT_WORKFLOW.md).
 
 ---
 
@@ -65,7 +65,7 @@ Evaluate model performance against modified inputs, including:
 - Word substitution
 - Paraphrasing
 
-The modifications will aim to preserve the original QA task wherever possible.
+The main robustness comparison uses reviewed TechQA perturbations that preserve the correct answer and answerability.
 
 ---
 
@@ -98,7 +98,7 @@ Three datasets have been downloaded locally and audited for this research.
 |---|---|
 | TechQA | Technical-domain question answering and domain adaptation |
 | SQuAD 2.0 | General-domain extractive QA and baseline evaluation |
-| AdversarialQA | Adversarial robustness evaluation |
+| AdversarialQA | Audited general-domain reference with final experimental role pending |
 
 ### Dataset Details
 
@@ -115,7 +115,7 @@ Local directory: `data/raw/TechQA/`
 
 - General-domain extractive QA benchmark.
 - Includes answerable and unanswerable questions.
-- Used as a source dataset for baseline evaluation and data-scarcity experiments.
+- Used as the source benchmark and baseline. The main limited-label experiments use TechQA.
 
 Local directory: `data/raw/squad_v2/`
 
@@ -135,7 +135,7 @@ For dataset counts, schemas, audit results, and known issues, refer to:
 - [`docs/dataset_analysis.md`](docs/dataset_analysis.md)
 - [`docs/dataset_audit.md`](docs/dataset_audit.md)
 
-**Note:** Dataset files are stored locally and are not committed to this repository.
+**Storage:** The raw TechQA release is local. Some SQuAD 2.0, AdversarialQA, and processed exports are tracked. See the [dataset layout](data/README.md).
 
 ---
 
@@ -283,24 +283,12 @@ python -c "import torch, transformers, datasets; print('Environment ready')"
 
 ---
 
-## Project Progress
+## Working on the project
 
-The project is currently in the research preparation and dataset auditing stage.
-
-- [x] Define research scope and comparison dimensions.
-- [x] Finalize the research question.
-- [x] Establish repository structure.
-- [x] Prepare initial configuration and documentation.
-- [x] Select research datasets.
-- [x] Download and audit selected datasets.
-- [x] Implement preprocessing and tokenization pipeline.
-- [ ] Implement baseline QA experiments.
-- [ ] Implement domain-adaptation experiments.
-- [ ] Implement data-scarcity experiments.
-- [ ] Implement adversarial robustness experiments.
-- [ ] Perform comparative evaluation.
-- [ ] Generate visualizations and analyze findings.
-- [ ] Prepare and write the research paper.
+- [Project status](docs/PROJECT_COMPLETION_STATUS.md) tracks what has been executed, what has only passed a pilot, and what the team still needs to agree on.
+- [TechQA experiment workflow](docs/TECHQA_EXPERIMENT_WORKFLOW.md) explains the corpus, splits, checkpoints, prediction format, scoring, and commands.
+- [Project structure](docs/PROJECT_GUIDE.md) and the [notebook guide](docs/NOTEBOOKS_GUIDE.md) show where to run and store the work.
+- Run `python -m unittest discover -s tests -v` from the repository root for the regression checks.
 
 ---
 

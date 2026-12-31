@@ -1,0 +1,49 @@
+{
+  "team_approved": false,
+  "models": {
+    "bert": {
+      "checkpoint": "bert-base-uncased",
+      "revision": null
+    },
+    "roberta": {
+      "checkpoint": "roberta-base",
+      "revision": null
+    },
+    "deberta": {
+      "checkpoint": null,
+      "revision": null
+    }
+  },
+  "mlm": {
+    "sequence_length": 384,
+    "batch_size": 8,
+    "learning_rate": 5e-05,
+    "warmup_ratio": 0.1,
+    "train_input_tokens": null,
+    "validation_input_tokens": null,
+    "validation_mask_seed": 0
+  },
+  "corpus_manifest_sha256": null,
+  "splits_sha256": null,
+  "zero_shot_policy": null,
+  "assignments": [],
+  "qa": {
+    "train_questions": "data/raw/TechQA/training_and_dev/training_Q_A.json",
+    "tuning_questions": null,
+    "evaluation_questions": "data/raw/TechQA/training_and_dev/dev_Q_A.json",
+    "documents": "data/raw/TechQA/training_and_dev/training_dev_technotes.json",
+    "checkpoint_root": "models/techqa/readers",
+    "sequence_length": 512,
+    "max_query_tokens": 128,
+    "stride": 128,
+    "max_answer_tokens": 380,
+    "eval_batch_size": 4,
+    "batch_size": 2,
+    "epochs": 2,
+    "learning_rate": 3e-05,
+    "negative_documents": 1,
+    "negative_windows": 1,
+    "uncovered_answer_policy": "error",
+    "zero_shot_threshold": null
+  }
+}

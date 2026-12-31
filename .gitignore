@@ -18,3 +18,16 @@ __pycache__/
 
 # Trained model checkpoints and weights
 models/
+
+# Local TechQA generated inputs and run outputs
+/data/processed/TechQA/dapt/pilots/
+/data/processed/TechQA/few_shot/pilots/
+/data/adversarial/TechQA/pilots/
+/results/metrics/techqa/
+/results/comparison/techqa/
+/results/plots/techqa/
+/results/predictions/techqa/pilots/
+/results/logs/techqa/pilots/
+
+# Private transfer archives for Kaggle and Colab contain local data and model weights.
+/artifacts/kaggle/

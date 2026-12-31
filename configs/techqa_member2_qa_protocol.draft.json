@@ -1,0 +1,706 @@
+{
+  "team_approved": false,
+  "models": {
+    "bert": {
+      "checkpoint": "bert-base-uncased",
+      "revision": null
+    },
+    "roberta": {
+      "checkpoint": "roberta-base",
+      "revision": null
+    },
+    "deberta": {
+      "checkpoint": null,
+      "revision": null
+    }
+  },
+  "mlm": {
+    "sequence_length": 384,
+    "batch_size": 8,
+    "learning_rate": 5e-05,
+    "warmup_ratio": 0.1,
+    "train_input_tokens": null,
+    "validation_input_tokens": null,
+    "validation_mask_seed": 0
+  },
+  "corpus_manifest_sha256": null,
+  "splits_sha256": "d4170ba3e6910c2eee4bfc3a5bc0cc63144b84e9b75d96ea072f23a9c4b6615e",
+  "zero_shot_policy": "Use the agreed DAPT-plus-source QA checkpoint and a source-selected fixed threshold.",
+  "assignments": [
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 600,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 600,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 600,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 600,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "bert",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 600,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 600,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 600,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 600,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 600,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "roberta",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 600,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 42,
+      "requested_budget": 600,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 43,
+      "requested_budget": 600,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 44,
+      "requested_budget": 600,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 45,
+      "requested_budget": 600,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 0,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 16,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 64,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 128,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 256,
+      "owner": "member2"
+    },
+    {
+      "model": "deberta",
+      "condition": "dapt",
+      "seed": 46,
+      "requested_budget": 600,
+      "owner": "member2"
+    }
+  ],
+  "qa": {
+    "train_questions": "data/raw/TechQA/training_and_dev/training_Q_A.json",
+    "tuning_questions": "data/processed/TechQA/few_shot/pilots/holdout-candidate-seed42/tuning_questions.json",
+    "evaluation_questions": "data/raw/TechQA/training_and_dev/dev_Q_A.json",
+    "documents": "data/raw/TechQA/training_and_dev/training_dev_technotes.json",
+    "checkpoint_root": "models/techqa/readers",
+    "sequence_length": 512,
+    "max_query_tokens": 128,
+    "stride": 128,
+    "max_answer_tokens": 380,
+    "eval_batch_size": 8,
+    "batch_size": 2,
+    "epochs": 2,
+    "learning_rate": 3e-05,
+    "negative_documents": 1,
+    "negative_windows": 1,
+    "uncovered_answer_policy": "error",
+    "zero_shot_threshold": null
+  },
+  "model_source_checkpoint": {
+    "bert": {
+      "checkpoint": "models/pretrained/bert-base-uncased/86b5e0934494bd15c9632b12f734a8a67f723594",
+      "source_checkpoint": "google-bert/bert-base-uncased",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594"
+    },
+    "roberta": {
+      "checkpoint": "models/pretrained/roberta-base/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "source_checkpoint": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b"
+    },
+    "deberta": {
+      "checkpoint": "models/pretrained/deberta-base/0d1b43ccf21b5acd9f4e5f7b077fa698f05cf195",
+      "source_checkpoint": "microsoft/deberta-base",
+      "revision": "0d1b43ccf21b5acd9f4e5f7b077fa698f05cf195",
+      "config_overrides": {
+        "legacy": false
+      }
+    }
+  },
+  "dapt_checkpoint": {
+    "bert": "models/domain_adaptation/dapt/bert-dapt-seed42-1048576",
+    "roberta": "models/domain_adaptation/dapt/roberta-dapt-seed42-1048576",
+    "deberta": "models/domain_adaptation/dapt/deberta-dapt-seed42-1048576"
+  },
+  "splits_manifest": "data/processed/TechQA/few_shot/pilots/holdout-candidate-seed42/window-matched-splits/splits.json"
+}

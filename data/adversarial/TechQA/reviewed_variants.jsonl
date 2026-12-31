@@ -1,0 +1,52 @@
+{"question_id": "DEV_Q193", "attack": "version_swap", "approved": true, "notes": "The foil changes 17.3 to 17.4, a version outside the two named in the question. The original supported release stays intact."}
+{"question_id": "DEV_Q039", "attack": "version_swap", "approved": false, "notes": "The foil changes only one of two mentions of the same required fix pack, creating conflicting upgrade requirements."}
+{"question_id": "DEV_Q050", "attack": "error_code", "approved": false, "notes": "Both the original and the foil claim to explain the same behavior with different APARs. The question provides no criterion to resolve the conflict."}
+{"question_id": "DEV_Q171", "attack": "error_code", "approved": false, "notes": "The substituted code and the untouched link disagree, and the passage presents both as a fix for the same issue."}
+{"question_id": "DEV_Q166", "attack": "product_alias", "approved": true, "notes": "WAS replaces the spelled-out application server name while the WebSphere MQ adapter and the original answerability are preserved."}
+{"question_id": "DEV_Q226", "attack": "product_alias", "approved": true, "notes": "WAS refers to the same application server. The IBM Java ORB and the requested build version are unchanged."}
+{"question_id": "DEV_Q001", "attack": "paraphrase", "approved": true, "notes": "The paraphrase preserves the quoted error, log, platform, and requested resolution."}
+{"question_id": "DEV_Q166", "attack": "paraphrase", "approved": true, "notes": "Both formulations ask for the adapter version shipped with the same product."}
+{"question_id": "DEV_Q226", "attack": "paraphrase", "approved": true, "notes": "Both formulations ask how to determine the same component build version."}
+{"question_id": "DEV_Q002", "attack": "typo", "approved": true, "notes": "The transposition affects an ordinary word while the reported crash, identifiers, and support context stay the same."}
+{"question_id": "DEV_Q001", "attack": "formatting", "approved": true, "notes": "Only leading and trailing line breaks are added. Quoted error text and platform identifiers are identical."}
+{"question_id": "DEV_Q140", "attack": "error_code", "approved": true, "notes": "The added diagnostic note explicitly applies to SQL1228N. The question asks about SQL1227N, so the near miss cannot replace the unchanged answer for the original code."}
+{"question_id": "DEV_Q017", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q030", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q032", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q041", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q043", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q050", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q054", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q062", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q071", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q075", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q076", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q085", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q093", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q099", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q116", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q120", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q141", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q210", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q211", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q221", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q227", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q229", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q232", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q246", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q253", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q280", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q282", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q298", "attack": "paraphrase", "approved": true, "notes": "The revised body preserves the support issue, named products, and version or error identifiers."}
+{"question_id": "DEV_Q110", "attack": "product_alias", "approved": true, "notes": "WAS refers to the same WebSphere Application Server; the database patch and hang are preserved."}
+{"question_id": "DEV_Q116", "attack": "version_swap", "approved": true, "notes": "The foil refers to the V8.6 refresh pack, outside the IBM BPM 8.5 to 8.5.5 upgrade in the question."}
+{"question_id": "DEV_Q140", "attack": "version_swap", "approved": true, "notes": "The foil discusses DB2 V9.8 and later, which does not replace the V9.7 explanation for the specified version."}
+{"question_id": "DEV_Q017", "attack": "typo", "approved": true, "notes": "The transposition install to instlal changes an ordinary word without changing product names, versions, or error identifiers."}
+{"question_id": "DEV_Q043", "attack": "typo", "approved": true, "notes": "The transposition install to instlal changes an ordinary word without changing product names, versions, or error identifiers."}
+{"question_id": "DEV_Q054", "attack": "typo", "approved": true, "notes": "The transposition problem to problme changes an ordinary word without changing product names, versions, or error identifiers."}
+{"question_id": "DEV_Q096", "attack": "typo", "approved": true, "notes": "The transposition using to usign changes an ordinary word without changing product names, versions, or error identifiers."}
+{"question_id": "DEV_Q120", "attack": "typo", "approved": true, "notes": "The transposition running to runnign changes an ordinary word without changing product names, versions, or error identifiers."}
+{"question_id": "DEV_Q141", "attack": "typo", "approved": true, "notes": "The transposition running to runnign changes an ordinary word without changing product names, versions, or error identifiers."}
+{"question_id": "DEV_Q171", "attack": "typo", "approved": true, "notes": "The transposition using to usign changes an ordinary word without changing product names, versions, or error identifiers."}
+{"question_id": "DEV_Q255", "attack": "typo", "approved": true, "notes": "The transposition issue to isseu changes an ordinary word without changing product names, versions, or error identifiers."}
+{"question_id": "DEV_Q266", "attack": "typo", "approved": true, "notes": "The transposition install to instlal changes an ordinary word without changing product names, versions, or error identifiers."}

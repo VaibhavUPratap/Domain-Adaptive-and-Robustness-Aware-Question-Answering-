@@ -1,0 +1,23 @@
+{
+  "team_approved": true,
+  "scope": "Official Member 2 BERT DAPT pretraining",
+  "models": {
+    "bert": {
+      "checkpoint": "models/pretrained/bert-base-uncased/86b5e0934494bd15c9632b12f734a8a67f723594",
+      "source_checkpoint": "google-bert/bert-base-uncased",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594"
+    }
+  },
+  "mlm": {
+    "sequence_length": 256,
+    "batch_size": 2,
+    "learning_rate": 5e-05,
+    "warmup_ratio": 0.1,
+    "train_input_tokens": 1048576,
+    "validation_input_tokens": 32768,
+    "validation_mask_seed": 0
+  },
+  "corpus_manifest_sha256": "ecd49051ed47da4497dfc2624379a63464b4ef6bf7a92cf4ab19db0c77e3e5c6",
+  "corpus_directory": "data/processed/TechQA/dapt/pilots/official-candidate-heldout-seed42",
+  "seed": 42
+}

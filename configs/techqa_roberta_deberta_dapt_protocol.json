@@ -1,0 +1,31 @@
+{
+  "team_approved": true,
+  "scope": "Official Member 2 RoBERTa and DeBERTa v1 DAPT pretraining",
+  "mlm": {
+    "sequence_length": 256,
+    "batch_size": 2,
+    "learning_rate": 5e-05,
+    "warmup_ratio": 0.1,
+    "train_input_tokens": 1048576,
+    "validation_input_tokens": 32768,
+    "validation_mask_seed": 0
+  },
+  "corpus_manifest_sha256": "ecd49051ed47da4497dfc2624379a63464b4ef6bf7a92cf4ab19db0c77e3e5c6",
+  "corpus_directory": "data/processed/TechQA/dapt/pilots/official-candidate-heldout-seed42",
+  "seed": 42,
+  "models": {
+    "roberta": {
+      "checkpoint": "models/pretrained/roberta-base/e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "source_checkpoint": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b"
+    },
+    "deberta": {
+      "checkpoint": "models/pretrained/deberta-base/0d1b43ccf21b5acd9f4e5f7b077fa698f05cf195",
+      "source_checkpoint": "microsoft/deberta-base",
+      "revision": "0d1b43ccf21b5acd9f4e5f7b077fa698f05cf195",
+      "config_overrides": {
+        "legacy": false
+      }
+    }
+  }
+}

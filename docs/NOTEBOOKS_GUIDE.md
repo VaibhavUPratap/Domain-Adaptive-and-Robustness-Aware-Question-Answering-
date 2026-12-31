@@ -36,9 +36,9 @@ flowchart TD
     E3 --> P3
 
     P1 --> B
-    P1 --> DS
+    P2 --> DS
     P2 --> DA
-    P3 --> AR
+    P2 --> AR
 
     B --> CA
     DA --> CA
@@ -61,23 +61,25 @@ flowchart TD
   - Applies sliding-window chunking (`max_length=384`, `doc_stride=128`).
   - Maps character answer spans to token positions using Hugging Face FastTokenizers.
   - Exports tokenized tensors for BERT, RoBERTa, DeBERTa, and DistilBERT into `data/processed/squad2/tokenized/`.
-- **`techqa_preprocessing.ipynb`**:
-  - Chunks multi-page technical documents into sliding windows with overlap.
-  - Formats technical QA pairs and negative instances for training.
-- **`adversarialqa_preprocessing.ipynb`**:
-  - Aligns adversarial evaluation instances to model tokenizer inputs.
+- **`techqa_preprocessing.ipynb`** audits annotations, prepares labelled tables, and checks question and document overlap. Step 14 parses the broader corpus for the document audit. Step 15 attaches the original release text that the labelled offsets refer to and records `SPAN_STATUS` in the output. The handoff retains both answerable and unanswerable records.
+- **`adversarialqa_preprocessing.ipynb`** prepares model-specific tokenized features for the audited AdversarialQA dataset. Its use as a secondary reference remains open.
 
-### Experimental Notebooks (Stages 03 – 07)
-- **`03_baseline_experiments.ipynb`**: Benchmarks standard general-domain extractive QA fine-tuning across BERT variants on SQuAD 2.0. Evaluates Exact Match (EM) and Macro F1.
-- **`04_domain_adaptation.ipynb`**: Runs Domain-Adaptive Pre-Training (DAPT) via Masked Language Modeling (MLM) on the TechQA technotes corpus, followed by downstream evaluation on technical QA.
-- **`05_data_scarcity.ipynb`**: Measures performance degradation and sample efficiency across low-resource budgets (1%, 5%, 10%, 100% data) across all candidate architectures.
-- **`06_adversarial_robustness.ipynb`**: Tests model resilience against AdversarialQA splits and synthetically perturbed contexts (character typos, distractor sentence insertion, paraphrasing).
-- **`07_comparative_analysis.ipynb`**: Aggregates all experiment outputs from `results/metrics/`, conducts statistical significance testing, and generates comparison tables and publication plots.
+### Experimental stages (03–07)
+
+| Stage | Notebook status | Working entry point or dependency |
+| --- | --- | --- |
+| 03 · Baseline | BERT prototype with a training and validation-loss loop | [Baseline notebook](../notebooks/03_baseline_experiments.ipynb). Full run, per-question prediction decoding, and benchmark scoring are pending. |
+| 04 · Domain adaptation | Notebook scaffold | [Corpus preparation](../scripts/techqa/prepare_dapt_corpus.py) and [DAPT runner](../experiments/domain_adaptation/run_dapt.py). TAPT is a separate workstream. |
+| 05 · Data scarcity | Notebook scaffold | [Split generator](../scripts/techqa/create_few_shot_splits.py) and [QA dispatcher](../experiments/data_scarcity/run_qa.py). The dispatcher calls the agreed downstream QA runner. |
+| 06 · Robustness | Notebook scaffold | [TechQA perturbations](../scripts/adversarial/create_techqa_perturbations.py) and [paired scoring](../experiments/adversarial/score_robustness.py). |
+| 07 · Comparative analysis | Notebook scaffold | [Run inventory](../experiments/data_scarcity/run_qa.py) and [paired statistics](../experiments/adversarial/compare_robustness.py). Final synthesis needs verified predictions. |
+
+See the [TechQA experiment workflow](TECHQA_EXPERIMENT_WORKFLOW.md) for commands and file formats.
 
 ---
 
 ## 3. Working Directory & Path Safety
 
-When running notebooks in Jupyter / VS Code / Cursor:
-- The working directory may resolve to the notebook's subfolder (e.g. `notebooks/02_data_preprocessing`).
-- Notebooks are configured to dynamically discover `PROJECT_ROOT` so that datasets are always read from `data/raw/` and written to `data/processed/` at the repository root.
+Start commands from the repository root and use the project's virtual environment as the notebook kernel. Notebook working directories depend on the editor. The BERT baseline currently expects `notebooks/` as its working directory. TechQA handoff Step 15 resolves the repository from either the root or its notebook folder, and Step 14 writes its audit outputs under the repository's `data/processed/TechQA/`.
+
+Saved notebook output is a record of an earlier execution. When an output and the current source disagree, rerun the relevant cells and inspect the new artifact before reporting results.
