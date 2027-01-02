@@ -119,6 +119,20 @@ Click the running cell's Stop button once and wait for **Paused safely** before 
 
 The notebook writes ongoing state under `My Drive/TechQA-Member2/results/run-state`. It keeps the input archive and completed progress archive compatible with the previous notebook. Final weights are retained in Drive and can require tens of gigabytes across the full matrix.
 
+### Reproduce the completed 16-label handoff
+
+The [saved prediction archive](https://drive.google.com/file/d/1d1vPpgs3T2Y__gUeFZ2QNasbbiqIWeep/view) contains the 15 complete run folders. Extract it into a separate local directory and set `RUNS` to its `results/metrics/techqa/qa` subdirectory. Set `REPORT` to a new local output directory. The first command verifies the output receipts and rewrites the three summary files. The second computes answer coverage, scores by answerability, and paired seed and question uncertainty.
+
+```sh
+PROTOCOL=configs/techqa_member2_qa_protocol.json
+.venv/bin/python -m experiments.data_scarcity.summarize_dapt_qa \
+  --protocol "$PROTOCOL" --runs "$RUNS" --budget 16 --require-complete \
+  --output "$REPORT/recomputed"
+.venv/bin/python -m experiments.data_scarcity.analyze_member2_qa \
+  --protocol "$PROTOCOL" --runs "$RUNS" --verified-summary "$REPORT/recomputed/summary.json" \
+  --output "$REPORT/analysis"
+```
+
 ## Technical robustness
 
 ```sh

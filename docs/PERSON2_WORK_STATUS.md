@@ -25,13 +25,13 @@ Person 1 owns baseline QA experiments and task-adaptive pretraining (TAPT). This
 | Official DAPT run artifacts | Reported in [TechQA results](TECHQA_EXPERIMENT_RESULTS.md) with the local evidence paths | Three seed-42 runs completed locally |
 | TechQA QA experiment runner | Approved protocol, split manifests, QA runner, and resumable Colab notebook | All 15 runs at 16 labels completed across three models and five seeds |
 | Robustness pipeline | Reviewed edits, perturbation builder, inference runner, and paired scorer | 354 paired variants scored and verified for each of the 15 runs |
-| SQuAD BERT baseline | `src/training/train_bert_squad2.py` exists; saved baseline audits cover a 40-question sample | Partial; not a full scored baseline |
+| SQuAD BERT baseline | Person 1 published a full-training checkpoint and 11,873 effective validation predictions | Independently reproduced 78.24 F1 and 75.36 EM on SQuAD validation |
 
 ## Important reproducibility warning
 
 The file `results/baseline/bert/evaluation_audit.json` records only 40 predictions out of 11,873 SQuAD 2.0 validation questions. It also records that the saved tuned-threshold aggregate does not reproduce from the exported predictions. Do not report the tuned 52.5 EM/F1 as a verified result. The recomputed threshold-zero score on that 40-question sample is 50.0 EM and 50.0 F1; this is a diagnostic sample only, not a benchmark result.
 
-The verified BERT QA result is stored locally. The notebook verified the RoBERTa QA result in the Colab Drive workspace. Keep experiment outputs and checkpoints with their protocol and execution receipts when handing them off. [Project completion status](PROJECT_COMPLETION_STATUS.md)
+The 40-question audit applies to the early pilot. The new full-data SQuAD reference is verified against the saved answers at its selected threshold. The cross-check covers scores on SQuAD validation. [Full-data baseline cross-check](../results/comparison/techqa/member2-16-label-analysis/partner-baseline/crosscheck.json) · [Project completion status](PROJECT_COMPLETION_STATUS.md)
 
 ## Shared protocol: required before official TechQA comparisons
 
@@ -91,6 +91,12 @@ Deliver:
 - metrics by model, condition, budget, and seed;
 - a concise interpretation that distinguishes MLM loss from downstream QA quality.
 
-## Next handoff
+## Completed 16-label handoff
 
-Use the verified 16-label tables as Member 2's handoff. Confirm the reduced scope together and obtain Person 1's matching baseline and TAPT predictions before writing a paired comparison. Report the 16-label condition explicitly and describe the larger budgets and zero-label conditions as outside this batch. [Repository summary files](../results/comparison/techqa/member2-16-label-final/) · [TechQA results](TECHQA_EXPERIMENT_RESULTS.md)
+- **Training evidence.** All three DAPT checkpoints and all 15 QA reader weights match their saved checksums. The local checkpoint inventory records each reader's storage location, including the seed-42 RoBERTa archive. [Verified checksums](../results/comparison/techqa/member2-16-label-analysis/checkpoint_checksums.json) · [DAPT results](TECHQA_EXPERIMENT_RESULTS.md#official-domain-adaptive-pretraining)
+- **Data and scoring evidence.** The saved prediction archive covers all 15 readers, each with 310 clean Dev predictions and 354 scored robustness pairs. Regenerating the summary files reproduced the published bytes. [Repository summary files](../results/comparison/techqa/member2-16-label-final/) · [Prediction archive](https://drive.google.com/file/d/1d1vPpgs3T2Y__gUeFZ2QNasbbiqIWeep/view)
+- **Analysis.** The handoff includes answers and abstentions by seed, paired uncertainty on clean character F1, and perturbation-level score changes and flip rates. The analysis and limitations are ready for the paper's DAPT section. [Per-run table](../results/comparison/techqa/member2-16-label-analysis/analysis/per_run.csv) · [Paired estimates](../results/comparison/techqa/member2-16-label-analysis/analysis/paired_analysis.json) · [TechQA results](TECHQA_EXPERIMENT_RESULTS.md)
+
+## Shared comparison still needed
+
+Confirm the reduced scope together and obtain Person 1's matching TechQA baseline and TAPT predictions. Pair runs by model and seed, and pair predictions by question ID and perturbation. Report the 16-label condition explicitly and describe the larger budgets and zero-label conditions as outside this batch. The full SQuAD BERT baseline is a separate general-domain reference.

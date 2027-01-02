@@ -79,6 +79,16 @@ Colab verified all 15 runs at 16 labels. Each model used seeds 42–46 and was e
 
 DeBERTa v1 had the highest mean among the three DAPT readers. All three means fell below the always-abstain reference. Aggregate robustness changes were small, and some categories have only three to ten pairs per seed. For example, BERT paraphrases changed 7.74% of predictions on average while leaving the group's mean character F1 unchanged to the reported precision. Report prediction changes and category counts alongside F1. [Clean table](../results/comparison/techqa/member2-16-label-final/clean.csv) · [Robustness table](../results/comparison/techqa/member2-16-label-final/robustness.csv)
 
+### Answerability and paired analysis
+
+Independent scoring of the saved predictions reproduced all three Drive summary files byte for byte. Across the five QA seeds, the readers answered 5.16% of Dev questions for BERT, 1.23% for RoBERTa, and 1.35% for DeBERTa v1. Mean character F1 on the 160 answerable questions was 0.00 for BERT, 0.0033 for RoBERTa, and 0.00 for DeBERTa v1. This low answer coverage limits the interpretation of small perturbation effects. [Per-run answerability scores](../results/comparison/techqa/member2-16-label-analysis/analysis/per_run.csv) · [Prediction archive](https://drive.google.com/file/d/1d1vPpgs3T2Y__gUeFZ2QNasbbiqIWeep/view)
+
+On the same Dev questions and seeds, DeBERTa v1 averaged 0.19 F1 points above RoBERTa. A seed bootstrap gave a 95% interval of −0.26 to +0.58 points for that difference, and the exact two-sided paired sign-flip p-value was 0.625. Report the ranking as descriptive. The paired report also records question bootstrap intervals, absolute and relative F1 changes, and answer and abstention flips by perturbation. Five paired seeds limit the resolution of the exact test. [Paired analysis](../results/comparison/techqa/member2-16-label-analysis/analysis/paired_analysis.json)
+
+### Scope and limitations for the paper
+
+The target split holds out questions for tuning and reporting. Training and Dev still share 3,758 candidate document IDs and 26 gold document IDs within the eligible pool, so describe this as a question-held-out evaluation. The DAPT corpus excluded held-out candidate IDs and normalized text matches. The 15 QA runs use five QA seeds from one DAPT checkpoint per model, so their variability describes downstream sampling and fine-tuning. The public Dev results cover one label budget. They support neither a label-efficiency curve nor a zero-label conclusion. [Split overlap audit](../data/processed/TechQA/few_shot/matched-seed42/document_overlap_audit.json) · [Approved protocol](../configs/techqa_member2_qa_protocol.json)
+
 ## Paper handoff
 
 The shortened batch covers a single label budget. Confirm the reduced paper scope with both contributors. Add Person 1's baseline and TAPT results when they share the 16-label training IDs, seeds, reporting questions, candidate documents, threshold-selection policy, and scorer. Pair the results on the common seeds and questions. The larger label budgets and zero-label conditions remain available in the full protocol for future work. [Approved TechQA protocol](../configs/techqa_member2_qa_protocol.json) · [Project status](PROJECT_COMPLETION_STATUS.md)

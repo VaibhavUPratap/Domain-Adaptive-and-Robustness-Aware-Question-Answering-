@@ -1,0 +1,88 @@
+{
+  "verification": "All weights matched their experiment receipts.",
+  "qa_readers": [
+    {
+      "run": "official-bert-dapt-qa-16-seed42",
+      "weights_sha256": "8aa4528cfd2d266e8ef0d879b2d81b6e96f609e0e5b03a4ad0044c081de50bb2"
+    },
+    {
+      "run": "official-bert-dapt-qa-16-seed43",
+      "weights_sha256": "5070509da086ca91bac4e8f6fbc6b9cee10ff739489e50265cedbbda48047e78"
+    },
+    {
+      "run": "official-bert-dapt-qa-16-seed44",
+      "weights_sha256": "70958072cf2ad9c3d64f986740589f66cbf0f98aa94e6d30404156c77ac8b07a"
+    },
+    {
+      "run": "official-bert-dapt-qa-16-seed45",
+      "weights_sha256": "0fd0ee63908af4e1fd57f0409bbc40531a24f32acd2007369b8af856fd14978d"
+    },
+    {
+      "run": "official-bert-dapt-qa-16-seed46",
+      "weights_sha256": "f9075ccb6cc8e1f7cbab1f7195fc6fe47cdbd9bac9cdff0f4e4fc19aa9e76571"
+    },
+    {
+      "run": "official-deberta-dapt-qa-16-seed42",
+      "weights_sha256": "fc19ec7e21949e6d9b252023e972c2a5e9ee74b0bb6378c4a69deb234a0cba11"
+    },
+    {
+      "run": "official-deberta-dapt-qa-16-seed43",
+      "weights_sha256": "bf0e0976c93a725da5719a345a533a80726145046f6c76a27566f51a15c554f9"
+    },
+    {
+      "run": "official-deberta-dapt-qa-16-seed44",
+      "weights_sha256": "f9ce4776abd4cb7e85c0a543818e2884ef8fbc8e59874ca3acd124b5546b1c72"
+    },
+    {
+      "run": "official-deberta-dapt-qa-16-seed45",
+      "weights_sha256": "c010dadc3f01b6b7a8ce4bfea3fbb6bc777aab7ad6a8aa727b058d37e9bf8318"
+    },
+    {
+      "run": "official-deberta-dapt-qa-16-seed46",
+      "weights_sha256": "5c2d25dab874698fc838e72165026b60a418625d979058588eb60eafa81b24a6"
+    },
+    {
+      "run": "official-roberta-dapt-qa-16-seed42",
+      "weights_sha256": "13487eb4b89b56704a85756130778183dc948155c700486c93ea904a7e2886e4"
+    },
+    {
+      "run": "official-roberta-dapt-qa-16-seed43",
+      "weights_sha256": "50436b60239140bc22c2c7eeb0389a40c34312b7f705e0343943e7c6b8700ef9"
+    },
+    {
+      "run": "official-roberta-dapt-qa-16-seed44",
+      "weights_sha256": "b55bf55883691670559b2284d1ef94325da4028aca79a6fe50c1878b97ac61d5"
+    },
+    {
+      "run": "official-roberta-dapt-qa-16-seed45",
+      "weights_sha256": "c21fe19d10f3bba912120883f2a4fac959560a5ca799b183968e2cabbf1c65df"
+    },
+    {
+      "run": "official-roberta-dapt-qa-16-seed46",
+      "weights_sha256": "207046d4383bb2eb7e2a0c26b4a833d5a8ab7a97bae4f312c576e1b7ab9a6a88"
+    }
+  ],
+  "dapt_checkpoints": [
+    {
+      "model": "bert",
+      "seed": 42,
+      "directory": "models/domain_adaptation/dapt/bert-dapt-seed42-1048576",
+      "sha256": "8ad85623092330a6b893f20320240d90f96986e405d7ce888bc30ad94f54408e",
+      "source_revision": "86b5e0934494bd15c9632b12f734a8a67f723594"
+    },
+    {
+      "model": "roberta",
+      "seed": 42,
+      "directory": "models/domain_adaptation/dapt/roberta-dapt-seed42-1048576",
+      "sha256": "a23b9638abec3ac1a77f08181a2518fb90d6136c14e335d57148afd6826881a6",
+      "source_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b"
+    },
+    {
+      "model": "deberta",
+      "seed": 42,
+      "directory": "models/domain_adaptation/dapt/deberta-dapt-seed42-1048576",
+      "sha256": "9f361b87b7a632e4179e17a665cefd6d04f8f94aab5a34afb3278d75ef55e153",
+      "source_revision": "0d1b43ccf21b5acd9f4e5f7b077fa698f05cf195"
+    }
+  ]
+}

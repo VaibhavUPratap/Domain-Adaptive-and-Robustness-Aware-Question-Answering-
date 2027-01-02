@@ -1,0 +1,10 @@
+{
+  "upstream_commit": "cd6df282f489705c96b954c1826e97c36f73c0f5",
+  "predictions_sha256": "576103179a133ee07799ad2ab025bce17b01d8afb0e98d007c02f4228c1fa6f4",
+  "references_sha256": "0560174ab095c5ac0a8c8dc8da05f1625453c45a77e4ce9cabc6947ddfdd24cb",
+  "coverage": 11873,
+  "recomputed_f1": 78.2356,
+  "recomputed_em": 75.3643,
+  "saved_threshold": -4.177033185958862,
+  "scope": "Effective SQuAD validation predictions at the saved threshold"
+}
