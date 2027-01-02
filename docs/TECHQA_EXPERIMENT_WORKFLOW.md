@@ -113,7 +113,7 @@ A provisional full-dev run can test the complete workflow under a draft protocol
 
 ### Run and resume in Colab
 
-Open the [Colab resume notebook](../notebooks/08_member2_colab_resume.ipynb) with a T4 GPU and the existing `techqa-member2-input.tar.gz` in `My Drive/TechQA-Member2`. The notebook restores the saved results, runs the remaining labelled assignments in order, and moves on to the zero-label assignments after verifying all labelled results. The setting `RUN_ZERO_LABEL` controls that last stage.
+Open the [Colab resume notebook](../notebooks/08_member2_colab_resume.ipynb) with a GPU and the existing `techqa-member2-input.tar.gz` in `My Drive/TechQA-Member2`. It defaults to the short batch of 15 runs at 16 labels, with three models and five seeds each. It restores the saved results, dispatches any unfinished 16-label runs, and stops after verifying that comparison. The team should agree on the reduced scope before using it for the paper. Set `LABEL_BUDGET = None` to resume the full labelled matrix and `RUN_ZERO_LABEL = True` to continue to the zero-label assignments after verifying all 60 labelled runs.
 
 Click the running cell's Stop button once and wait for **Paused safely** before disconnecting. Prediction rows are written to Drive after each question or robustness variant. Training saves the model and optimizer at epoch boundaries, periodically during the epoch, and when a pause is requested. In a new runtime, run the notebook again to restore the saved state. A sudden runtime termination can require repeating the active prediction or the training steps since the last checkpoint. Full source validation may also repeat if interrupted mid-pass.
 

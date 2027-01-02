@@ -17,8 +17,11 @@ def main():
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--zero-label", action="store_true", help="Summarize zero-label runs only.")
+    parser.add_argument("--budget", type=int, choices=(16, 64, 128, 256), help="Report one labelled budget.")
     parser.add_argument("--require-complete", action="store_true")
     args = parser.parse_args()
+    if args.zero_label and args.budget is not None:
+        parser.error("Choose a labelled budget or the zero-label runs.")
     protocol = read_json(args.protocol)
     splits = Path(protocol["splits_manifest"])
     protocol_hash, split_hash = file_hash(args.protocol), file_hash(splits)
@@ -27,7 +30,8 @@ def main():
     rows = inventory(protocol, read_json(splits))
     merge_results(rows, (args.runs,), protocol_hash, split_hash)
     owned = [row for row in rows if row["owner"] == "member2" and row["condition"] == "dapt"
-             and row["status"] != "excluded" and (row["requested_budget"] == 0) == args.zero_label]
+             and row["status"] != "excluded" and (row["requested_budget"] == 0) == args.zero_label
+             and (args.budget is None or row["requested_budget"] == args.budget)]
     grouped = defaultdict(list)
     expected_pairs = {(row["attack"], row["question_id"])
                       for row in read_jsonl(protocol["robustness"]["attacked_inputs"])}

@@ -23,8 +23,8 @@ Person 1 owns baseline QA experiments and task-adaptive pretraining (TAPT). This
 | Few-shot data | `data/processed/adversarial_qa/few_shot/` contains 1%, 5%, and 10% parquet files | The approved TechQA split and five-seed manifests are also tracked under `data/processed/TechQA/few_shot/matched-seed42/` |
 | DAPT implementation | `src/domain_adaptation/`, `experiments/domain_adaptation/`, and the approved DAPT configs | Implemented |
 | Official DAPT run artifacts | Reported in [TechQA results](TECHQA_EXPERIMENT_RESULTS.md) with the local evidence paths | Three seed-42 runs completed locally |
-| TechQA QA experiment runner | Approved protocol, split manifests, QA runner, and resumable Colab notebook | BERT and RoBERTa finished at 16 labels and seed 42 |
-| Robustness pipeline | Reviewed edits, perturbation builder, inference runner, and paired scorer | 354 paired variants scored in each of the first two official QA runs |
+| TechQA QA experiment runner | Approved protocol, split manifests, QA runner, and resumable Colab notebook | All 15 runs at 16 labels completed across three models and five seeds |
+| Robustness pipeline | Reviewed edits, perturbation builder, inference runner, and paired scorer | 354 paired variants scored and verified for each of the 15 runs |
 | SQuAD BERT baseline | `src/training/train_bert_squad2.py` exists; saved baseline audits cover a 40-question sample | Partial; not a full scored baseline |
 
 ## Important reproducibility warning
@@ -91,6 +91,6 @@ Deliver:
 - metrics by model, condition, budget, and seed;
 - a concise interpretation that distinguishes MLM loss from downstream QA quality.
 
-## Next run
+## Next handoff
 
-Resume the approved batch with the [Colab notebook](../notebooks/08_member2_colab_resume.ipynb). When the first two completed runs are restored, the next assignment is DeBERTa v1 with 16 labels and seed 42. The notebook records ongoing progress in Drive and verifies the labelled matrix before starting the zero-label batch. [Experiment workflow](TECHQA_EXPERIMENT_WORKFLOW.md)
+Use the verified 16-label tables as Member 2's handoff. Confirm the reduced scope together and obtain Person 1's matching baseline and TAPT predictions before writing a paired comparison. Report the 16-label condition explicitly and describe the larger budgets and zero-label conditions as outside this batch. [Repository summary files](../results/comparison/techqa/member2-16-label-final/) · [TechQA results](TECHQA_EXPERIMENT_RESULTS.md)

@@ -1,6 +1,6 @@
 # TechQA experiment results
 
-The result links on this page point to generated files in the local experiment workspace. The repository tracks the code and protocols used to regenerate them.
+The repository tracks the verified 16-label summary tables, experiment code, and protocols. Earlier run artifacts are stored in the original experiment workspace.
 
 ## Official domain-adaptive pretraining
 
@@ -66,8 +66,19 @@ The same saved reader and fixed threshold scored all 354 reviewed variants. Each
 
 All formatting variants and one typo produced the same tokenized inputs and span offsets as the original, so those 299 pairs reused the verified clean prediction. The other 55 variants underwent separate inference. Paraphrases lowered character F1 by 3.23 percentage points. The near-floor performance on answerable questions, uneven category sizes, and single seed limit what can be inferred about robustness. [Assessment JSON](../results/metrics/techqa/provisional/bert-dapt-qa-16-seed42/assessment.json) · [Paired robustness CSV](../results/metrics/techqa/provisional/bert-dapt-qa-16-seed42/robustness/robustness.csv)
 
-## What remains
+## Completed 16-label comparison
 
-The first official downstream run finished for BERT DAPT with 16 labels and seed 42. It reproduced the trial's **44.52 character F1** on all 310 public Dev questions and the 3.23-point paraphrase drop on 31 questions. The saved official results cover all 354 robustness pairs. [Official clean score](../results/comparison/techqa/member2-first-official-paused/clean.csv) · [Official robustness scores](../results/comparison/techqa/member2-first-official-paused/robustness.csv)
+Colab verified all 15 runs at 16 labels. Each model used seeds 42–46 and was evaluated on all 310 public Dev questions and the same 354 robustness variants after threshold selection on 60 separate tuning questions. Standard deviations are across the five seeds, in F1 points. [Per-seed summary](../results/comparison/techqa/member2-16-label-final/summary.json) · [Verified source on Drive](https://drive.google.com/drive/folders/1ew_UdqwDoNZm8SfXqQm-p-oWMzYtuAue)
 
-The official RoBERTa run at 16 labels and seed 42 scored **47.10 character F1** on the 310 public Dev questions and completed all 354 robustness pairs. Colab verified the saved results in the Drive workspace. The remaining 58 labelled and 15 zero-label runs are pending. The zero-label protocol specifies training on 130,319 SQuAD 2.0 training questions and calibrating on its 11,873 validation questions before TechQA evaluation. Final cross-condition comparisons also need the matched baseline and TAPT results. [Approved TechQA protocol](../configs/techqa_member2_qa_protocol.json) · [Approved source recipe](../configs/techqa_member2_source_qa_protocol.json) · [Project status](PROJECT_COMPLETION_STATUS.md)
+| Model | Mean character F1 | Standard deviation |
+| --- | ---: | ---: |
+| BERT | 46.13 | 2.31 |
+| RoBERTa | 47.61 | 0.43 |
+| DeBERTa v1 | 47.81 | 0.27 |
+| Always abstain | 48.39 | — |
+
+DeBERTa v1 had the highest mean among the three DAPT readers. All three means fell below the always-abstain reference. Aggregate robustness changes were small, and some categories have only three to ten pairs per seed. For example, BERT paraphrases changed 7.74% of predictions on average while leaving the group's mean character F1 unchanged to the reported precision. Report prediction changes and category counts alongside F1. [Clean table](../results/comparison/techqa/member2-16-label-final/clean.csv) · [Robustness table](../results/comparison/techqa/member2-16-label-final/robustness.csv)
+
+## Paper handoff
+
+The shortened batch covers a single label budget. Confirm the reduced paper scope with both contributors. Add Person 1's baseline and TAPT results when they share the 16-label training IDs, seeds, reporting questions, candidate documents, threshold-selection policy, and scorer. Pair the results on the common seeds and questions. The larger label budgets and zero-label conditions remain available in the full protocol for future work. [Approved TechQA protocol](../configs/techqa_member2_qa_protocol.json) · [Project status](PROJECT_COMPLETION_STATUS.md)
